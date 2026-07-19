@@ -1,0 +1,18 @@
+FROM pytorch/pytorch:2.2.2-cuda12.1-cudnn8-runtime
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libgl1 libglib2.0-0 git \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir \
+    ultralytics mlflow boto3 opencv-python-headless pandas scikit-learn \
+    matplotlib seaborn imgaug albumentations pycocotools python-dotenv pyyaml tqdm
+
+COPY src ./src
+COPY configs ./configs
+
+ENV PYTHONPATH=/app
+ENTRYPOINT ["python"]

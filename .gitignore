@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.env
+*.egg
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+*.swp
+
+# Data & artifacts
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/.dvc/.gitkeep
+*.pt
+*.pth
+*.onnx
+*.tfrecord
+mlruns/
+outputs/
+runs/
+wandb/
+
+# Airflow
+logs/
+airflow.db
+airflow.cfg
+
+# DVC / caches
+.dvc/cache/
+.dvc/tmp/
+
+# Docker / temp
+*.log
+tmp/
+.pytest_cache/
+.coverage
+htmlcov/

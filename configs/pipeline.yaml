@@ -1,0 +1,67 @@
+project:
+  name: object-detection-mlops
+  deadline: "2026-07-03"
+
+s3:
+  raw_bucket: raw-data
+  processed_bucket: processed-data
+  artifacts_bucket: ml-artifacts
+  success_marker: _SUCCESS
+  raw_prefix: incoming/
+  processed_prefix: datasets/
+  reports_prefix: reports/
+
+dataset:
+  image_extensions: [".jpg", ".jpeg", ".png", ".bmp", ".webp"]
+  annotation_format: coco  # coco | yolo | custom_json
+  target_format: yolo
+  image_size: [640, 640]
+  normalize_mean: [0.485, 0.456, 0.406]
+  normalize_std: [0.229, 0.224, 0.225]
+  split:
+    train: 0.7
+    val: 0.2
+    test: 0.1
+    seed: 42
+  augmentation:
+    enabled: true
+    factor: 2  # how many augmented copies per image
+    rotate_limit: 15
+    brightness_limit: 0.2
+    noise_scale: 0.02
+
+mlflow:
+  experiment_name: object-detection
+  registered_model_name: object-detection
+  map_register_threshold: 0.8
+  map_promote_metric: map50
+
+training:
+  epochs: 50
+  batch_size: 16
+  learning_rate: 0.001
+  num_workers: 4
+  device: cuda
+  models:
+    - yolov8
+    - faster_rcnn
+    - rtdetr
+
+evaluation:
+  iou_threshold: 0.5
+  conf_threshold: 0.25
+  selection_metric: map50
+
+serving:
+  host: 0.0.0.0
+  port: 8080
+  max_batch_size: 8
+
+monitoring:
+  accuracy_window_n: 100
+  accuracy_alert_threshold: 0.7
+  latency_p99_ms: 500
+
+retraining:
+  schedule: "0 3 * * 1"  # weekly Monday 03:00 UTC
+  auto_promote: true
