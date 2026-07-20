@@ -1,0 +1,18 @@
+groups:
+  - name: object_detection
+    rules:
+      - alert: HighPredictLatency
+        expr: histogram_quantile(0.99, sum(rate(od_predict_latency_seconds_bucket[5m])) by (le)) > 0.5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "P99 latency > 500ms"
+
+      - alert: LowMeanConfidence
+        expr: od_recent_mean_confidence < 0.7
+        for: 10m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Mean detection confidence below threshold — consider retraining"

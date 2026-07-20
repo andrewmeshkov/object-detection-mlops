@@ -1,0 +1,26 @@
+model: yolov8n.pt
+task: detect
+imgsz: 640
+epochs: 50
+batch: 16
+lr0: 0.01
+lrf: 0.01
+momentum: 0.937
+weight_decay: 0.0005
+warmup_epochs: 3
+optimizer: AdamW
+patience: 20
+workers: 4
+device: 0
+project: runs/yolov8
+name: train
+exist_ok: true
+pretrained: true
+save: true
+plots: true
+data:
+  path: /data/processed/yolo
+  train: images/train
+  val: images/val
+  test: images/test
+  names: {}  # filled at runtime from dataset
